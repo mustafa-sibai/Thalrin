@@ -78,6 +78,4 @@ Output
 logs
 
 # Third-party code, cloned by 'task setup' and setup.ps1 (devkit).
-# Only Vulkan is committed.
-dependencies/*
-!dependencies/Vulkan
+dependencies/

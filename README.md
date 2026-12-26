@@ -26,7 +26,7 @@ The goal isn't to build an engine that competes with Unreal or Unity.
 
 ## Setup (Windows)
 
-Dev tools are installed with [devkit](https://github.com/mustafa-sibai/devkit), which `setup.ps1` clones into `dependencies/devkit` on the first run and updates on every run after that. The tools this project needs are listed in `devkit.json`: Task, CMake, NASM and Strawberry Perl.
+Dev tools are installed with [devkit](https://github.com/mustafa-sibai/devkit), which `setup.ps1` clones into `dependencies/devkit` on the first run and updates on every run after that. The tools this project needs are listed in `devkit.json`: Task, CMake, NASM, Strawberry Perl and the Vulkan SDK.
 
 Visual Studio 2026 is not installed by devkit. Install it yourself, with the MSVC toolset and Windows SDK versions pinned in [Scripts/repos/toolchain.ps1](Scripts/repos/toolchain.ps1).
 
@@ -36,7 +36,7 @@ Visual Studio 2026 is not installed by devkit. Install it yourself, with the MSV
    powershell -ExecutionPolicy Bypass -File .\setup.ps1
    ```
 
-2. Open a new terminal, so the new tools are on PATH.
+2. Open a new terminal and restart Visual Studio, so they pick up the new PATH and the `VULKAN_SDK` variable.
 3. Clone and build the third-party dependencies:
 
    ```powershell

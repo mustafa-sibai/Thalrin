@@ -10,6 +10,8 @@
   <PropertyGroup Label="ThalrinPaths">
     <ThalrinRoot>$(MSBuildThisFileDirectory)</ThalrinRoot>
     <ThalrinDeps>$(ThalrinRoot)..\dependencies\</ThalrinDeps>
+    <!-- VULKAN_SDK is set by the Vulkan SDK installer, which setup.ps1 runs. -->
+    <ThalrinVulkan>$(VULKAN_SDK)\</ThalrinVulkan>
     <!-- Public header root: consumers write #include <Thalrin/...> -->
     <ThalrinIncludeRoot>$(ThalrinRoot)Core</ThalrinIncludeRoot>
     <!-- Build output follows the solution, so this one is intentionally solution-relative. -->
@@ -22,15 +24,19 @@
   </PropertyGroup>
 
   <PropertyGroup Label="ThalrinEngine">
-    <ThalrinEngineIncludePath>$(ThalrinIncludeRoot);$(ThalrinDeps)Vulkan\include;$(ThalrinDeps)freetype\include;$(ThalrinDeps)stb;$(ThalrinDeps)curl\output\include;$(ThalrinDeps)openssl\install\include;$(ThalrinDeps)zlib\output\include;$(ThalrinDeps)protobuf\output\include;$(ThalrinDeps)miniaudio\output\include</ThalrinEngineIncludePath>
-    <ThalrinEngineLibraryPath>$(ThalrinDeps)Vulkan\lib;$(ThalrinDeps)freetype\objs\x64\Debug Static;$(ThalrinDeps)curl\output\lib;$(ThalrinDeps)openssl\install\lib;$(ThalrinDeps)zlib\output\lib;$(ThalrinDeps)protobuf\output\lib;$(ThalrinDeps)miniaudio\output\lib\x64\debug</ThalrinEngineLibraryPath>
+    <ThalrinEngineIncludePath>$(ThalrinIncludeRoot);$(ThalrinVulkan)include;$(ThalrinDeps)freetype\include;$(ThalrinDeps)stb;$(ThalrinDeps)curl\output\include;$(ThalrinDeps)openssl\install\include;$(ThalrinDeps)zlib\output\include;$(ThalrinDeps)protobuf\output\include;$(ThalrinDeps)miniaudio\output\include</ThalrinEngineIncludePath>
+    <ThalrinEngineLibraryPath>$(ThalrinVulkan)lib;$(ThalrinDeps)freetype\objs\x64\Debug Static;$(ThalrinDeps)curl\output\lib;$(ThalrinDeps)openssl\install\lib;$(ThalrinDeps)zlib\output\lib;$(ThalrinDeps)protobuf\output\lib;$(ThalrinDeps)miniaudio\output\lib\x64\debug</ThalrinEngineLibraryPath>
     <ThalrinEngineLibs>ws2_32.lib;vulkan-1.lib;freetype.lib;libcurl-d.lib;libssl.lib;libcrypto.lib;zlibstaticd.lib;Crypt32.lib;Advapi32.lib;Iphlpapi.lib;User32.lib;Wldap32.lib;miniaudio.lib;$(ThalrinProtobufLibs)</ThalrinEngineLibs>
   </PropertyGroup>
 
   <PropertyGroup Label="ThalrinConsumer">
     <!-- What an app linking against the engine needs: Editor, and generated games. -->
-    <ThalrinAppIncludePath>$(ThalrinIncludeRoot);$(ThalrinDeps)Vulkan\include;$(ThalrinDeps)protobuf\output\include</ThalrinAppIncludePath>
+    <ThalrinAppIncludePath>$(ThalrinIncludeRoot);$(ThalrinVulkan)include;$(ThalrinDeps)protobuf\output\include</ThalrinAppIncludePath>
     <ThalrinAppLibraryPath>$(ThalrinBinDir);$(ThalrinDeps)protobuf\output\lib</ThalrinAppLibraryPath>
     <ThalrinAppLibs>Thalrin.lib;winmm.lib;$(ThalrinProtobufLibs)</ThalrinAppLibs>
   </PropertyGroup>
+
+  <Target Name="CheckVulkanSdk" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(ThalrinVulkan)Include\vulkan\vulkan.h')" Text="The Vulkan SDK was not found. Run the engine's setup.ps1, then restart Visual Studio." />
+  </Target>
 </Project>

@@ -95,10 +95,10 @@
     <None Include="Thalrin\Math\Vector4.inl" />
     <CustomBuild Include="Thalrin\Shaders\triangle-shader.frag">
       <FileType>Document</FileType>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ThalrinDeps)Vulkan\bin\glslc.exe "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ThalrinDeps)Vulkan\bin\glslc.exe "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ThalrinDeps)Vulkan\bin\glslc.exe "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ThalrinDeps)Vulkan\bin\glslc.exe "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">"$(ThalrinVulkan)Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">"$(ThalrinVulkan)Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"$(ThalrinVulkan)Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">"$(ThalrinVulkan)Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
       <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</BuildInParallel>
       <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</BuildInParallel>
       <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</BuildInParallel>
@@ -110,13 +110,13 @@
     </CustomBuild>
     <CustomBuild Include="Thalrin\Shaders\triangle-shader.vert">
       <FileType>Document</FileType>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ThalrinDeps)Vulkan\bin\glslc.exe "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">"$(ThalrinVulkan)Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
       <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</BuildInParallel>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ThalrinDeps)Vulkan\bin\glslc.exe "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">"$(ThalrinVulkan)Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
       <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</BuildInParallel>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ThalrinDeps)Vulkan\bin\glslc.exe "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">"$(ThalrinVulkan)Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
       <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</BuildInParallel>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ThalrinDeps)Vulkan\bin\glslc.exe "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">"$(ThalrinVulkan)Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)Shaders\%(Filename)%(Extension).spv"</Command>
       <BuildInParallel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</BuildInParallel>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(OutDir)Shaders\%(Filename)%(Extension).spv</Outputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(OutDir)Shaders\%(Filename)%(Extension).spv</Outputs>
@@ -242,7 +242,8 @@ xcopy /Y /I /S "$(MSBuildProjectDirectory)\*.h" "$(SolutionDir)Output\$(MSBuildP
 
 xcopy /Y /I /S "$(MSBuildProjectDirectory)\*.inl" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\include"
 
-xcopy /Y /I /S "$(ThalrinDeps)Vulkan\bin\*.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
+xcopy /Y /I "$(ThalrinVulkan)Bin\glslc.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
+xcopy /Y /I "$(ThalrinVulkan)Bin\glslangValidator.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
 
 xcopy /Y /I /S "$(ThalrinDeps)protobuf\output\bin\protoc.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
 
@@ -288,7 +289,8 @@ xcopy /Y /I /S "$(MSBuildProjectDirectory)\*.h" "$(SolutionDir)Output\$(MSBuildP
 
 xcopy /Y /I /S "$(MSBuildProjectDirectory)\*.inl" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\include"
 
-xcopy /Y /I /S "$(ThalrinDeps)Vulkan\bin\*.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
+xcopy /Y /I "$(ThalrinVulkan)Bin\glslc.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
+xcopy /Y /I "$(ThalrinVulkan)Bin\glslangValidator.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
 
 xcopy /Y /I /S "$(ThalrinDeps)protobuf\output\bin\protoc.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
 
@@ -332,7 +334,8 @@ xcopy /Y /I /S "$(MSBuildProjectDirectory)\*.h" "$(SolutionDir)Output\$(MSBuildP
 
 xcopy /Y /I /S "$(MSBuildProjectDirectory)\*.inl" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\include"
 
-xcopy /Y /I /S "$(ThalrinDeps)Vulkan\bin\*.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
+xcopy /Y /I "$(ThalrinVulkan)Bin\glslc.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
+xcopy /Y /I "$(ThalrinVulkan)Bin\glslangValidator.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
 
 xcopy /Y /I /S "$(ThalrinDeps)protobuf\output\bin\protoc.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
 
@@ -378,7 +381,8 @@ xcopy /Y /I /S "$(MSBuildProjectDirectory)\*.h" "$(SolutionDir)Output\$(MSBuildP
 
 xcopy /Y /I /S "$(MSBuildProjectDirectory)\*.inl" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\include"
 
-xcopy /Y /I /S "$(ThalrinDeps)Vulkan\bin\*.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
+xcopy /Y /I "$(ThalrinVulkan)Bin\glslc.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
+xcopy /Y /I "$(ThalrinVulkan)Bin\glslangValidator.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
 
 xcopy /Y /I /S "$(ThalrinDeps)protobuf\output\bin\protoc.exe" "$(SolutionDir)Output\$(MSBuildProjectName)\ship\bin"
 
