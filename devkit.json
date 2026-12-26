@@ -1,0 +1,3 @@
+{
+  "tools": ["task", "cmake>=4.2", "nasm", "perl"]
+}

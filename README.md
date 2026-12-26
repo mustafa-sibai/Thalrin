@@ -23,3 +23,24 @@ Building our own engine gives us control over the entire stack. We can make tech
 The goal isn't to build an engine that competes with Unreal or Unity.
 
 **The goal is to build the engine Chronicle needs.**
+
+## Setup (Windows)
+
+Dev tools are installed with [devkit](https://github.com/mustafa-sibai/devkit), which `setup.ps1` clones into `dependencies/devkit` on the first run and updates on every run after that. The tools this project needs are listed in `devkit.json`: Task, CMake, NASM and Strawberry Perl.
+
+Visual Studio 2026 is not installed by devkit. Install it yourself, with the MSVC toolset and Windows SDK versions pinned in [Scripts/repos/toolchain.ps1](Scripts/repos/toolchain.ps1).
+
+1. From the repo root, run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\setup.ps1
+   ```
+
+2. Open a new terminal, so the new tools are on PATH.
+3. Clone and build the third-party dependencies:
+
+   ```powershell
+   task setup
+   ```
+
+To upgrade the tools later, run `task update-tools`. To uninstall them, run `.\setup.ps1 -Uninstall`; this removes them from the whole PC, so other projects that use them are affected too.

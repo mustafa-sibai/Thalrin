@@ -1,7 +1,4 @@
-Set-Location ./Thalrin/dependencies
+. "$PSScriptRoot/common.ps1"
 
-git clone --recurse-submodules git@github.com:protocolbuffers/protobuf.git
-Set-Location protobuf
-Write-Host "Checking out protobuf v36.1..."
-git checkout v36.1
-git submodule update --init --recursive
+Get-Dependency -Name "protobuf" -Url "git@github.com:protocolbuffers/protobuf.git" -Ref "v36.1"
+git -C "$DependenciesDir/protobuf" submodule update --init --recursive

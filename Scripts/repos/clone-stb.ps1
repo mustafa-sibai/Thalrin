@@ -1,3 +1,3 @@
-Set-Location ./Thalrin/dependencies
+. "$PSScriptRoot/common.ps1"
 
-git clone git@github.com:nothings/stb.git
+Get-Dependency -Name "stb" -Url "git@github.com:nothings/stb.git"

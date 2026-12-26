@@ -1,6 +1,7 @@
+. "$PSScriptRoot/common.ps1"
 . "$PSScriptRoot/toolchain.ps1"
 
-Push-Location ./Thalrin/dependencies/openssl
+Push-Location "$DependenciesDir/openssl"
 Write-Host "Building OpenSSL..."
 $installDir = "$PWD\install"
 perl Configure VC-WIN64A no-shared --prefix="$installDir" --openssldir="$installDir\ssl" -d

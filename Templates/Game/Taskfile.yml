@@ -25,9 +25,9 @@ tasks:
       - sh: test -f {{.ENGINE_DIR}}/setup.ps1
         msg: "Engine not found in '{{.ENGINE_DIR}}'. Run 'task clone-engine' first."
     cmds:
-      # setup.ps1 needs an elevated shell and prompts for confirmation.
+      # setup.ps1 asks before installing; installers that need admin show a UAC prompt.
       - pwsh -NoProfile -File "./{{.ENGINE_DIR}}/setup.ps1"
-      - task --dir {{.ENGINE_DIR}} setup
+      - task --dir {{.ENGINE_DIR}} clone-all-dependencies
 
   compile-engine:
     desc: Build the engine's third-party dependencies

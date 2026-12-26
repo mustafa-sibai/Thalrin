@@ -1,6 +1,3 @@
-Set-Location ./Thalrin/dependencies
+. "$PSScriptRoot/common.ps1"
 
-git clone git@github.com:freetype/freetype.git
-Set-Location freetype
-Write-Host "Checking out freetype v2.14.1..."
-git checkout VER-2-14-1
+Get-Dependency -Name "freetype" -Url "git@github.com:freetype/freetype.git" -Ref "VER-2-14-1"

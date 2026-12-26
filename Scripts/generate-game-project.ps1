@@ -14,9 +14,9 @@
     references the engine, so switching later is a one-line edit.
 
 .EXAMPLE
-    ./New-Project.ps1
-    ./New-Project.ps1 -Name Chronicle -EngineMode Embedded -Destination C:\repos -InitGit
-    ./New-Project.ps1 -Name Chronicle -EngineMode Linked -EnginePath C:\repos\thalrin -NoGit
+    ./generate-game-project.ps1
+    ./generate-game-project.ps1 -Name Chronicle -EngineMode Embedded -Destination C:\repos -InitGit
+    ./generate-game-project.ps1 -Name Chronicle -EngineMode Linked -EnginePath C:\repos\thalrin -NoGit
 #>
 [CmdletBinding()]
 param(

@@ -1,6 +1,3 @@
-Set-Location ./Thalrin/dependencies
+. "$PSScriptRoot/common.ps1"
 
-git clone git@github.com:mackron/miniaudio.git
-Set-Location miniaudio
-Write-Host "Checking out miniaudio 0.11.25..."
-git checkout 0.11.25
+Get-Dependency -Name "miniaudio" -Url "git@github.com:mackron/miniaudio.git" -Ref "0.11.25"

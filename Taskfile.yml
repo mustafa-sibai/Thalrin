@@ -1,6 +1,15 @@
 version: "3"
 
+# Start each line with its task's name, as clones and compiles run in parallel.
+output: prefixed
+
 tasks:
+  setup:
+    desc: Clone and compile all dependencies
+    cmds:
+      - task: clone-all-dependencies
+      - task: compile-all-dependencies
+
   generate-game-project:
     desc: Create a new game project with its own solution
     interactive: true
@@ -8,14 +17,14 @@ tasks:
       - pwsh -NoProfile -File "./scripts/generate-game-project.ps1" {{.CLI_ARGS}}
 
   update-tools:
-    desc: Update installed tools via Chocolatey and gup
+    desc: Upgrade this project's dev tools installed by devkit
     cmds:
-      - pwsh -NoProfile -File "./scripts/update-tools.ps1"
+      - pwsh -NoProfile -ExecutionPolicy Bypass -File "${DEVKIT_HOME:-dependencies/devkit}/update-tools.ps1" -Project "{{.ROOT_DIR}}"
 
   clean:
     desc: Clean build artifacts
     cmds:
-      - task: clean-dependencies
+      - task: clean-all-dependencies
       - task: clean-engine
       - task: clean-editor
 
@@ -27,8 +36,8 @@ tasks:
       - task: compile-editor
 
   clone-all-dependencies:
-    desc: Clone necessary dependencies
-    cmds:
+    desc: Clone all dependencies, in parallel
+    deps:
       - task: clone-tinygltf
       - task: clone-freetype
       - task: clone-stb
@@ -39,68 +48,54 @@ tasks:
       - task: clone-protobuf
       - task: clone-miniaudio
 
-  check-if-dependencies-folder-exist:
-    desc: Check if dependencies are already cloned
-    cmds:
-      - pwsh -NoProfile -File "./scripts/check-if-dependencies-folder-exist.ps1"
-
   clone-tinygltf:
     desc: Clone the tinygltf dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-tinygltf.ps1"
 
   clone-freetype:
     desc: Clone the FreeType dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-freetype.ps1"
 
   clone-stb:
     desc: Clone the stb dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-stb.ps1"
 
   clone-blake3:
     desc: Clone the BLAKE3 dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-blake3.ps1"
 
   clone-zlib:
     desc: Clone the zlib dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-zlib.ps1"
 
   clone-openssl:
     desc: Clone the OpenSSL dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-openssl.ps1"
 
   clone-curl:
     desc: Clone the cURL dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-curl.ps1"
 
   clone-protobuf:
     desc: Clone the Protocol Buffers dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-protobuf.ps1"
 
   clone-miniaudio:
     desc: Clone the miniaudio dependency
     cmds:
-      - task: check-if-dependencies-folder-exist
       - pwsh -NoProfile -File "./scripts/repos/clone-miniaudio.ps1"
 
   compile-all-dependencies:
-    desc: Compile necessary dependencies
-    cmds:
+    desc: Compile all dependencies, in parallel where possible
+    deps:
       - task: compile-freetype
       - task: compile-blake3
       - task: compile-zlib
@@ -121,21 +116,26 @@ tasks:
 
   compile-zlib:
     desc: Compile the zlib dependency
+    # curl and protobuf both need it, but it only has to be built once.
+    run: once
     cmds:
       - pwsh -NoProfile -File "./scripts/repos/compile-zlib.ps1"
 
   compile-openssl:
     desc: Compile the OpenSSL dependency
+    run: once
     cmds:
       - pwsh -NoProfile -File "./scripts/repos/compile-openssl.ps1"
 
   compile-curl:
     desc: Compile the cURL dependency
+    deps: [compile-zlib, compile-openssl]
     cmds:
-      - pwsh -NoProfile -File "./scripts/repos/compile-curl.ps1" -Clean -BuildZlib -BuildOpenSSL -BuildCurl
+      - pwsh -NoProfile -File "./scripts/repos/compile-curl.ps1" -Clean
 
   compile-protobuf:
     desc: Compile the Protocol Buffers dependency
+    deps: [compile-zlib]
     cmds:
       - pwsh -NoProfile -File "./scripts/repos/compile-protobuf.ps1"
 
@@ -156,10 +156,57 @@ tasks:
     cmds:
       - echo "Not implemented yet"
 
-  clean-dependencies:
-    desc: Clean dependencies build artifacts
+  clean-compile-all-dependencies:
+    desc: Clean all dependencies, then compile them from scratch
     cmds:
-      - echo "Not implemented yet"
+      - task: clean-all-dependencies
+      - task: compile-all-dependencies
+
+  clean-all-dependencies:
+    desc: Delete the build output of all dependencies, in parallel
+    deps:
+      - task: clean-freetype
+      - task: clean-blake3
+      - task: clean-zlib
+      - task: clean-openssl
+      - task: clean-curl
+      - task: clean-protobuf
+      - task: clean-miniaudio
+
+  clean-freetype:
+    desc: Delete the FreeType build output
+    cmds:
+      - pwsh -NoProfile -File "./scripts/repos/clean-dependency.ps1" -Name freetype
+
+  clean-blake3:
+    desc: Delete the BLAKE3 build output
+    cmds:
+      - pwsh -NoProfile -File "./scripts/repos/clean-dependency.ps1" -Name BLAKE3
+
+  clean-zlib:
+    desc: Delete the zlib build output
+    cmds:
+      - pwsh -NoProfile -File "./scripts/repos/clean-dependency.ps1" -Name zlib
+
+  clean-openssl:
+    desc: Delete the OpenSSL build output
+    cmds:
+      - pwsh -NoProfile -File "./scripts/repos/clean-dependency.ps1" -Name openssl
+
+  clean-curl:
+    desc: Delete the cURL build output
+    cmds:
+      - pwsh -NoProfile -File "./scripts/repos/clean-dependency.ps1" -Name curl
+
+  clean-protobuf:
+    desc: Delete the Protocol Buffers build output
+    cmds:
+      - pwsh -NoProfile -File "./scripts/repos/clean-dependency.ps1" -Name protobuf
+
+  clean-miniaudio:
+    desc: Delete the miniaudio build output
+    cmds:
+      - pwsh -NoProfile -File "./scripts/repos/clean-dependency.ps1" -Name miniaudio
 
   clean-engine:
     desc: Clean engine build artifacts

@@ -76,5 +76,8 @@ $RECYCLE.BIN/
 .vs
 Output
 logs
-Thalrin/Dependencies/*
-!Thalrin/Dependencies/Vulkan
+
+# Third-party code, cloned by 'task setup' and setup.ps1 (devkit).
+# Only Vulkan is committed.
+dependencies/*
+!dependencies/Vulkan

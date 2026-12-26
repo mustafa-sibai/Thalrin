@@ -9,7 +9,7 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="ThalrinPaths">
     <ThalrinRoot>$(MSBuildThisFileDirectory)</ThalrinRoot>
-    <ThalrinDeps>$(ThalrinRoot)Dependencies\</ThalrinDeps>
+    <ThalrinDeps>$(ThalrinRoot)..\dependencies\</ThalrinDeps>
     <!-- Public header root: consumers write #include <Thalrin/...> -->
     <ThalrinIncludeRoot>$(ThalrinRoot)Core</ThalrinIncludeRoot>
     <!-- Build output follows the solution, so this one is intentionally solution-relative. -->

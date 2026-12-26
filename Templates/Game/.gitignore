@@ -76,8 +76,6 @@ $RECYCLE.BIN/
 .vs
 Output
 logs
-Thalrin/Dependencies/*
-!Thalrin/Dependencies/Vulkan
 
 ### Thalrin game project
 # Build output

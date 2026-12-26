@@ -2,15 +2,15 @@ param(
     [switch]$Clean = $false
 )
 
+. "$PSScriptRoot/common.ps1"
 . "$PSScriptRoot/toolchain.ps1"
 
-$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "../../Thalrin")).Path
-$ZlibRoot = "$RepoRoot/Thalrin/Dependencies/zlib/output"
+$ZlibRoot = "$DependenciesDir/zlib/output"
 
 if ($Clean) {
     Write-Host "Cleaning build directories..."
-    Remove-Item -Recurse -Force "$RepoRoot/Thalrin/Dependencies/protobuf/build" -ErrorAction SilentlyContinue
-    Remove-Item -Recurse -Force "$RepoRoot/Thalrin/Dependencies/protobuf/output" -ErrorAction SilentlyContinue
+    Remove-Item -Recurse -Force "$DependenciesDir/protobuf/build" -ErrorAction SilentlyContinue
+    Remove-Item -Recurse -Force "$DependenciesDir/protobuf/output" -ErrorAction SilentlyContinue
 }
 
 if (-not (Test-Path "$ZlibRoot/include/zlib.h")) {
@@ -18,7 +18,7 @@ if (-not (Test-Path "$ZlibRoot/include/zlib.h")) {
     exit 1
 }
 
-Push-Location "$RepoRoot/Thalrin/Dependencies/protobuf"
+Push-Location "$DependenciesDir/protobuf"
 Write-Host "Building protobuf..."
 cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -T "v145,version=$ToolsetVersion" `
     -DCMAKE_SYSTEM_VERSION="$SdkVersion" `

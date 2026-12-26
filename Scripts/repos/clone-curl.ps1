@@ -1,6 +1,3 @@
-Set-Location ./Thalrin/dependencies
+. "$PSScriptRoot/common.ps1"
 
-git clone git@github.com:curl/curl.git
-Set-Location curl
-Write-Host "Checking out curl 8.18.0..."
-git checkout curl-8_18_0
+Get-Dependency -Name "curl" -Url "git@github.com:curl/curl.git" -Ref "curl-8_18_0"
