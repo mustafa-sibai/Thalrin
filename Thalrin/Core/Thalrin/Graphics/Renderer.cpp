@@ -37,9 +37,16 @@ namespace Thalrin::Graphics
 
 		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
 			{
-				{ { 0.0f, -0.5f },{ 1.0f, 1.0f, 1.0f } },
-				{ { 0.5f, 0.5f },{ 0.0f, 1.0f, 0.0f } },
-				{ { -0.5f, 0.5f },{ 0.0f, 0.0f, 1.0f } }
+				{ { -0.5f, -0.5f },{ 1.0f, 0.0f, 0.0f } }, //Top left
+				{ { 0.5f, -0.5f },{ 0.0f, 1.0f, 1.0f } }, //Top right
+				{ { 0.5f, 0.5f },{ 0.0f, 0.0f, 1.0f } }, //Bottom right
+				{ { -0.5f, 0.5f },{ 1.0f, 1.0f, 1.0f } }, //Bottom left
+			});
+
+		indexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
+			{
+				0, 1, 2, //First triangle
+				2, 3, 0  //Second triangle
 			});
 	}
 
@@ -136,7 +143,9 @@ namespace Thalrin::Graphics
 		//vkCmdDraw(cmd, 3, 1, 0, 0);
 
 		vertexBuffer.Bind(cmd);
-		vkCmdDraw(cmd, vertexBuffer.GetVertexCount(), 1, 0, 0);
+		indexBuffer.Bind(cmd);
+		vkCmdDrawIndexed(cmd, indexBuffer.GetIndexCount(), 1, 0, 0, 0);
+		//vkCmdDraw(cmd, vertexBuffer.GetVertexCount(), 1, 0, 0);
 
 		vkCmdEndRenderPass(cmd);
 
