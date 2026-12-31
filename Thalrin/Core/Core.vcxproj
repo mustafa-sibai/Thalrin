@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Thalrin\Math\Matrix4.h" />
     <ClInclude Include="Thalrin\Graphics\API\Vulkan\IndexBuffer.h" />
     <ClInclude Include="Thalrin\API.h" />
     <ClInclude Include="Thalrin\Debug.h" />
@@ -59,6 +60,7 @@
     <ClInclude Include="Thalrin\Networking\UDPClient.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Thalrin\Math\Matrix4.cpp" />
     <ClCompile Include="Thalrin\Graphics\API\Vulkan\IndexBuffer.cpp" />
     <ClCompile Include="Thalrin\Debug.cpp" />
     <ClCompile Include="Thalrin\Engine.cpp" />
