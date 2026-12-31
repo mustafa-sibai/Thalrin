@@ -6,6 +6,7 @@
 #include <Thalrin/Graphics/API/Vulkan/Swapchain.h>
 #include <Thalrin/Graphics/API/Vulkan/RenderPass.h>
 #include <Thalrin/Graphics/API/Vulkan/Pipeline.h>
+#include <Thalrin/Graphics/API/Vulkan/VertexBuffer.h>
 #include <Thalrin/API.h>
 
 namespace Thalrin::Graphics
@@ -21,6 +22,7 @@ namespace Thalrin::Graphics
 		Swapchain swapchain;
 		RenderPass renderPass;
 		Pipeline pipeline;
+		VertexBuffer vertexBuffer;
 
 		std::vector<VkCommandBuffer> commandBuffers;
 

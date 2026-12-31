@@ -13,11 +13,16 @@ namespace Thalrin::Graphics::API::Vulkan
 		VkBuffer buffer;
 		VkDeviceMemory memory;
 		uint32_t vertexCount;
+		void* mappedMemory;
 
 	public:
 		VertexBuffer();
 		~VertexBuffer();
 
 		void Create(VkPhysicalDevice physicalDevice, VkDevice device, const std::vector<Vertex>& vertices);
+		void Bind(VkCommandBuffer commandBuffer);
+
+		inline VkBuffer GetBuffer() const { return buffer; }
+		inline uint32_t GetVertexCount() const { return vertexCount; }
 	};
 }

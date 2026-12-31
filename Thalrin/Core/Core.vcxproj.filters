@@ -159,6 +159,9 @@
     <ClInclude Include="Thalrin\Networking\SlidingBuffer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Thalrin\Graphics\API\Vulkan\Memory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Thalrin\Math\Mathf.cpp">

@@ -34,6 +34,13 @@ namespace Thalrin::Graphics
 		CreateSyncObjects(swapchain.GetImageCount());
 		pipeline.Create(vulkanDevice.GetLogicalDevice(), renderPass.GetRenderPass(), swapchain.GetExtent(),
 			"Shaders/triangle-shader.vert.spv", "Shaders/triangle-shader.frag.spv");
+
+		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
+			{
+				{ { 0.0f, -0.5f },{ 1.0f, 1.0f, 1.0f } },
+				{ { 0.5f, 0.5f },{ 0.0f, 1.0f, 0.0f } },
+				{ { -0.5f, 0.5f },{ 0.0f, 0.0f, 1.0f } }
+			});
 	}
 
 	void Renderer::CreateCommandBuffers(uint32_t count)
@@ -111,7 +118,7 @@ namespace Thalrin::Graphics
 		beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
 		vkBeginCommandBuffer(cmd, &beginInfo);
 
-		VkClearValue clearColor = { {{0.0f, 0.0f, 0.0f, 1.0f}} };
+		VkClearValue clearColor = { { { 0.0f, 0.0f, 0.0f, 1.0f } } };
 
 		VkRenderPassBeginInfo renderPassInfo{};
 		renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
@@ -126,7 +133,10 @@ namespace Thalrin::Graphics
 
 		//Draw here
 		vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline.GetPipeline());
-		vkCmdDraw(cmd, 3, 1, 0, 0);
+		//vkCmdDraw(cmd, 3, 1, 0, 0);
+
+		vertexBuffer.Bind(cmd);
+		vkCmdDraw(cmd, vertexBuffer.GetVertexCount(), 1, 0, 0);
 
 		vkCmdEndRenderPass(cmd);
 
