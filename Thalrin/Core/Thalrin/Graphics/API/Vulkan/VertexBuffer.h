@@ -19,7 +19,7 @@ namespace Thalrin::Graphics::API::Vulkan
 		VertexBuffer();
 		~VertexBuffer();
 
-		void Create(VkPhysicalDevice physicalDevice, VkDevice device, const std::vector<Vertex>& vertices);
+		void Create(VkPhysicalDevice physicalDevice, VkDevice device, const std::vector<PCVertex>& vertices);
 		void Bind(VkCommandBuffer commandBuffer);
 
 		inline VkBuffer GetBuffer() const { return buffer; }

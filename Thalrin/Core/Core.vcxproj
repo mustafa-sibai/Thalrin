@@ -19,6 +19,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Thalrin\Graphics\Color.h" />
+    <ClInclude Include="Thalrin\Graphics\Mesh.h" />
+    <ClInclude Include="Thalrin\Graphics\MeshGenerator.h" />
     <ClInclude Include="Thalrin\Math\Matrix4.h" />
     <ClInclude Include="Thalrin\Graphics\API\Vulkan\IndexBuffer.h" />
     <ClInclude Include="Thalrin\API.h" />
@@ -60,6 +63,8 @@
     <ClInclude Include="Thalrin\Networking\UDPClient.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Thalrin\Graphics\Color.cpp" />
+    <ClCompile Include="Thalrin\Graphics\MeshGenerator.cpp" />
     <ClCompile Include="Thalrin\Math\Matrix4.cpp" />
     <ClCompile Include="Thalrin\Graphics\API\Vulkan\IndexBuffer.cpp" />
     <ClCompile Include="Thalrin\Debug.cpp" />
@@ -94,6 +99,7 @@
     <ClCompile Include="Thalrin\Networking\UDPClient.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Thalrin\Graphics\Color.inl" />
     <None Include="Thalrin\Math\Mathf.inl" />
     <None Include="Thalrin\Math\Vector2.inl" />
     <None Include="Thalrin\Math\Vector3.inl" />

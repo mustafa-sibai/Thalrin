@@ -6,7 +6,7 @@
 namespace Thalrin::Math
 {
 	template<typename T>
-	class THALRIN_API Vector4
+	class Vector4
 	{
 	public:
 		T x;
