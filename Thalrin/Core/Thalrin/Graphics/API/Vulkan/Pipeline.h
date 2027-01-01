@@ -23,5 +23,6 @@ namespace Thalrin::Graphics::API::Vulkan
 		VkShaderModule CreateShaderModule(const std::vector<char>& code);
 
 		VkPipeline GetPipeline() const { return pipeline; }
+		VkPipelineLayout GetPipelineLayout() const { return pipelineLayout; }
 	};
 }

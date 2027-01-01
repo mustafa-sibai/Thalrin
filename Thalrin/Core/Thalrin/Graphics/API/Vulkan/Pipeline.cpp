@@ -1,6 +1,7 @@
 #include "Pipeline.h"
 #include <Thalrin/IO/FileReader.h>
 #include <Thalrin/Graphics/Vertex.h>
+#include <Thalrin/Math/Math.h>
 #include <Thalrin/Debug.h>
 
 namespace Thalrin::Graphics::API::Vulkan
@@ -65,7 +66,7 @@ namespace Thalrin::Graphics::API::Vulkan
 
 		attributeDescriptions[0].binding = 0;
 		attributeDescriptions[0].location = 0;
-		attributeDescriptions[0].format = VK_FORMAT_R32G32_SFLOAT;
+		attributeDescriptions[0].format = VK_FORMAT_R32G32B32_SFLOAT;
 		attributeDescriptions[0].offset = offsetof(Vertex, position);
 
 		attributeDescriptions[1].binding = 0;
@@ -135,11 +136,18 @@ namespace Thalrin::Graphics::API::Vulkan
 		colorBlending.attachmentCount = 1;
 		colorBlending.pAttachments = &colorBlendAttachment;
 
-		// --- Pipeline layout (no uniforms/push constants) ---
+		// --- Push constant range ---
+		VkPushConstantRange pushConstantRange{};
+		pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
+		pushConstantRange.offset = 0;
+		pushConstantRange.size = sizeof(Matrix4);
+
+		// --- Pipeline layout (no uniforms) ---
 		VkPipelineLayoutCreateInfo layoutInfo{};
 		layoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
 		layoutInfo.setLayoutCount = 0;
-		layoutInfo.pushConstantRangeCount = 0;
+		layoutInfo.pushConstantRangeCount = 1;
+		layoutInfo.pPushConstantRanges = &pushConstantRange;
 
 		VkResult layoutResult = vkCreatePipelineLayout(device, &layoutInfo, nullptr, &pipelineLayout);
 		if (layoutResult != VK_SUCCESS)

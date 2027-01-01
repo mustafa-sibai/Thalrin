@@ -1,6 +1,7 @@
 #include "Renderer.h"
 #include <Thalrin/Debug.h>
 #include <Thalrin/Engine.h>
+#include <Thalrin/Math/Math.h>
 
 namespace Thalrin::Graphics
 {
@@ -14,7 +15,8 @@ namespace Thalrin::Graphics
 		imageAvailableSemaphores(),
 		renderFinishedSemaphores(),
 		inFlightFences(),
-		currentFrame(0)
+		currentFrame(0),
+		angle(0)
 	{}
 
 	Renderer::~Renderer()
@@ -37,10 +39,10 @@ namespace Thalrin::Graphics
 
 		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
 			{
-				{ { -0.5f, -0.5f },{ 1.0f, 0.0f, 0.0f } }, //Top left
-				{ { 0.5f, -0.5f },{ 0.0f, 1.0f, 1.0f } }, //Top right
-				{ { 0.5f, 0.5f },{ 0.0f, 0.0f, 1.0f } }, //Bottom right
-				{ { -0.5f, 0.5f },{ 1.0f, 1.0f, 1.0f } }, //Bottom left
+				{ { -0.5f, 0.5f, 0.0f },{ 1.0f, 0.0f, 0.0f } }, //Top left
+				{ { 0.5f, 0.5f, 0.0f },{ 0.0f, 1.0f, 1.0f } }, //Top right
+				{ { 0.5f, -0.5f, 0.0f },{ 0.0f, 0.0f, 1.0f } }, //Bottom right
+				{ { -0.5f, -0.5f, 0.0f },{ 1.0f, 1.0f, 1.0f } }, //Bottom left
 			});
 
 		indexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
@@ -140,6 +142,17 @@ namespace Thalrin::Graphics
 
 		//Draw here
 		vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline.GetPipeline());
+
+		angle += 90.0f * Engine::GetInstance()->GetTime().GetDeltaTime();
+		Matrix4 view = Matrix4::LookAt({ 0, 0, -2 }, { 0, 0, 0 }, { 0, 1, 0 });
+		Matrix4 projection = Matrix4::Perspective(
+			45.0f,
+			(float)swapchain.GetExtent().width / (float)swapchain.GetExtent().height,
+			0.1f,
+			10.0f);
+		Matrix4 mvp = projection * view * Matrix4::Rotate(angle, { 0, 1, 0 });
+
+		vkCmdPushConstants(cmd, pipeline.GetPipelineLayout(), VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(Matrix4), mvp.GetElements());
 		//vkCmdDraw(cmd, 3, 1, 0, 0);
 
 		vertexBuffer.Bind(cmd);
@@ -154,7 +167,7 @@ namespace Thalrin::Graphics
 		// 4. Submit
 		VkSemaphore waitSemaphores[] = { imageAvailableSemaphores[currentFrame] };
 		VkPipelineStageFlags waitStages[] = { VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT };
-		VkSemaphore signalSemaphores[] = { renderFinishedSemaphores[currentFrame] };
+		VkSemaphore signalSemaphores[] = { renderFinishedSemaphores[imageIndex] };
 
 		VkSubmitInfo submitInfo{};
 		submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;

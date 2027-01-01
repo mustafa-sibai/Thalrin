@@ -8,7 +8,7 @@ namespace Thalrin::Graphics
 
 	struct Vertex
 	{
-		Vector2f position;
+		Vector3f position;
 		Vector3f color;
 	};
 }

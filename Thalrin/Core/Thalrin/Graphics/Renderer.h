@@ -34,6 +34,8 @@ namespace Thalrin::Graphics
 
 		uint32_t currentFrame;
 
+		float angle;
+
 	public:
 		Renderer();
 		~Renderer();
