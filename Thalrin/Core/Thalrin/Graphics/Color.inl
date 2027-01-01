@@ -1,5 +1,9 @@
 #include <array>
+#include <ostream>
 #include <string>
+#include <type_traits>
+#include <Thalrin/Math/Mathf.h>
+#include <Thalrin/Math/Random.h>
 
 namespace Thalrin::Graphics
 {
@@ -90,6 +94,51 @@ namespace Thalrin::Graphics
 	std::array<T, 4> Color<T>::ToArray() const
 	{
 		return { r, g, b, a };
+	}
+
+	template<typename T>
+	Color<float> Color<T>::ToColorf() const
+	{
+		if constexpr (std::is_integral_v<T>)
+			return Color<float>(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
+		else
+			return Color<float>((float)r, (float)g, (float)b, (float)a);
+	}
+
+	template<typename T>
+	Color<int> Color<T>::ToColori() const
+	{
+		if constexpr (std::is_integral_v<T>)
+		{
+			return Color<int>((int)r, (int)g, (int)b, (int)a);
+		}
+		else
+		{
+			const auto convert = [](T value) { return (int)(Math::Mathf::Clamp<T>(value, 0, 1) * 255 + 0.5f); };
+
+			return Color<int>(convert(r), convert(g), convert(b), convert(a));
+		}
+	}
+
+	template<typename T>
+	Color<T> Color<T>::Random()
+	{
+		if constexpr (std::is_integral_v<T>)
+		{
+			const int r = Math::Random::Range(0, 255);
+			const int g = Math::Random::Range(0, 255);
+			const int b = Math::Random::Range(0, 255);
+
+			return Color(r, g, b, 255);
+		}
+		else
+		{
+			const float r = Math::Random::Range(0.0f, 1.0f);
+			const float g = Math::Random::Range(0.0f, 1.0f);
+			const float b = Math::Random::Range(0.0f, 1.0f);
+
+			return Color(r, g, b, 1.0f);
+		}
 	}
 
 	template<typename T>

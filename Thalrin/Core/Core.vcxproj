@@ -38,6 +38,7 @@
     <ClInclude Include="Thalrin\IO\FileReader.h" />
     <ClInclude Include="Thalrin\Math\Math.h" />
     <ClInclude Include="Thalrin\Math\Mathf.h" />
+    <ClInclude Include="Thalrin\Math\Random.h" />
     <ClInclude Include="Thalrin\Math\Rectangle.h" />
     <ClInclude Include="Thalrin\Math\Vector2.h" />
     <ClInclude Include="Thalrin\Math\Vector3.h" />
@@ -78,6 +79,7 @@
     <ClCompile Include="Thalrin\Input\Mouse.cpp" />
     <ClCompile Include="Thalrin\IO\FileReader.cpp" />
     <ClCompile Include="Thalrin\Math\Mathf.cpp" />
+    <ClCompile Include="Thalrin\Math\Random.cpp" />
     <ClCompile Include="Thalrin\Math\Rectangle.cpp" />
     <ClCompile Include="Thalrin\Math\Vector2.cpp" />
     <ClCompile Include="Thalrin\Math\Vector3.cpp" />

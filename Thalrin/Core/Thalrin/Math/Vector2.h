@@ -1,7 +1,4 @@
 #pragma once
-#include <string>
-#include <ostream>
-#include <Thalrin/API.h>
 
 namespace Thalrin::Math
 {

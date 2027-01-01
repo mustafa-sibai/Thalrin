@@ -2,6 +2,8 @@
 #include <Thalrin/Debug.h>
 #include <Thalrin/Engine.h>
 #include <Thalrin/Math/Math.h>
+#include <Thalrin/Graphics/Mesh.h>
+#include <Thalrin/Graphics/MeshGenerator.h>
 
 namespace Thalrin::Graphics
 {
@@ -37,19 +39,10 @@ namespace Thalrin::Graphics
 		pipeline.Create(vulkanDevice.GetLogicalDevice(), renderPass.GetRenderPass(), swapchain.GetExtent(),
 			"Shaders/triangle-shader.vert.spv", "Shaders/triangle-shader.frag.spv");
 
-		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
-			{
-				{ { -0.5f, 0.5f, 0.0f }, { 1.0f, 0.0f, 0.0f, 1.0f } }, //Top left
-				{ { 0.5f, 0.5f, 0.0f }, { 0.0f, 1.0f, 1.0f, 1.0f } }, //Top right
-				{ { 0.5f, -0.5f, 0.0f }, { 0.0f, 0.0f, 1.0f, 1.0f } }, //Bottom right
-				{ { -0.5f, -0.5f, 0.0f }, { 1.0f, 1.0f, 1.0f, 1.0f } }, //Bottom left
-			});
-
-		indexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
-			{
-				0, 1, 2, //First triangle
-				2, 3, 0  //Second triangle
-			});
+		Mesh* cube = MeshGenerator::GenerateCube(1.0f, Colorf(1.0f, 1.0f, 1.0f, 1.0f), true);
+		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), cube->vertices);
+		indexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), cube->indices);
+		delete cube;
 	}
 
 	void Renderer::CreateCommandBuffers(uint32_t count)

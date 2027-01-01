@@ -21,7 +21,7 @@ namespace Thalrin::Graphics::API::Vulkan
 		}
 	}
 
-	void VertexBuffer::Create(VkPhysicalDevice physicalDevice, VkDevice device, const std::vector<PCVertex>& vertices)
+	void VertexBuffer::Create(VkPhysicalDevice physicalDevice, VkDevice device, const std::vector<PNTCVertex>& vertices)
 	{
 		this->device = device;
 		vertexCount = static_cast<uint32_t>(vertices.size());
@@ -30,7 +30,7 @@ namespace Thalrin::Graphics::API::Vulkan
 		vertexBufferCreateInfo.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
 		vertexBufferCreateInfo.usage = VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
 		vertexBufferCreateInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
-		vertexBufferCreateInfo.size = sizeof(PCVertex) * vertices.size();
+		vertexBufferCreateInfo.size = sizeof(PNTCVertex) * vertices.size();
 
 		VkResult result = vkCreateBuffer(device, &vertexBufferCreateInfo, nullptr, &buffer);
 		if (result != VK_SUCCESS)

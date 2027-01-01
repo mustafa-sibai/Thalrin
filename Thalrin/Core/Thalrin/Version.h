@@ -5,7 +5,7 @@
 #define THALRIN_VERSION_PATCH 0
 
 #define THALRIN_BUILD_DATE "2027-01-01"
-#define THALRIN_BUILD_NUMBER 13
+#define THALRIN_BUILD_NUMBER 15
 
 #define THALRIN_VERSION_AUTHOR "Thalrin Engine Team"
 #define THALRIN_VERSION_COPYRIGHT "2026 Thalrin Engine Team. All rights reserved."

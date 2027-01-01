@@ -1,8 +1,6 @@
 #pragma once
-#include <string>
-#include <ostream>
+
 #include <array>
-#include <Thalrin/API.h>
 
 namespace Thalrin::Graphics
 {
@@ -31,6 +29,11 @@ namespace Thalrin::Graphics
 		Color& operator/=(const Color& right);
 
 		std::array<T, 4> ToArray() const;
+
+		Color<float> ToColorf() const;
+		Color<int> ToColori() const;
+
+		static Color Random();
 	};
 
 	using Colorf = Color<float>;

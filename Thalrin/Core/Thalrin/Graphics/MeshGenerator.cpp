@@ -85,7 +85,7 @@ namespace Thalrin::Graphics
 		return nullptr;
 	}
 
-	Mesh* MeshGenerator::GenerateCube(float size)
+	Mesh* MeshGenerator::GenerateCube(float size, const Colorf& color, bool randomColoredSides)
 	{
 		Mesh* mesh = new Mesh();
 
@@ -95,41 +95,55 @@ namespace Thalrin::Graphics
 		mesh->vertices =
 		{
 			// Front (-Z)
-			{ Vector3f(-h,  h, -h), Vector3f(0, 0, -1), Vector2f(0, 0), Colorf(1, 1, 1, 1) }, // 0
-			{ Vector3f(h,  h, -h), Vector3f(0, 0, -1), Vector2f(1, 0), Colorf(1, 1, 1, 1) }, // 1
-			{ Vector3f(h, -h, -h), Vector3f(0, 0, -1), Vector2f(1, 1), Colorf(1, 1, 1, 1) }, // 2
-			{ Vector3f(-h, -h, -h), Vector3f(0, 0, -1), Vector2f(0, 1), Colorf(1, 1, 1, 1) }, // 3
+			{ Vector3f(-h,  h, -h), Vector3f(0, 0, -1), Vector2f(0, 0), color }, // 0
+			{ Vector3f(h,  h, -h), Vector3f(0, 0, -1), Vector2f(1, 0), color }, // 1
+			{ Vector3f(h, -h, -h), Vector3f(0, 0, -1), Vector2f(1, 1), color }, // 2
+			{ Vector3f(-h, -h, -h), Vector3f(0, 0, -1), Vector2f(0, 1), color }, // 3
 
 			// Back (+Z)
-			{ Vector3f(h,  h,  h), Vector3f(0, 0, 1), Vector2f(0, 0), Colorf(1, 1, 1, 1) }, // 4
-			{ Vector3f(-h,  h,  h), Vector3f(0, 0, 1), Vector2f(1, 0), Colorf(1, 1, 1, 1) }, // 5
-			{ Vector3f(-h, -h,  h), Vector3f(0, 0, 1), Vector2f(1, 1), Colorf(1, 1, 1, 1) }, // 6
-			{ Vector3f(h, -h,  h), Vector3f(0, 0, 1), Vector2f(0, 1), Colorf(1, 1, 1, 1) }, // 7
+			{ Vector3f(h,  h,  h), Vector3f(0, 0, 1), Vector2f(0, 0), color }, // 4
+			{ Vector3f(-h,  h,  h), Vector3f(0, 0, 1), Vector2f(1, 0), color }, // 5
+			{ Vector3f(-h, -h,  h), Vector3f(0, 0, 1), Vector2f(1, 1), color }, // 6
+			{ Vector3f(h, -h,  h), Vector3f(0, 0, 1), Vector2f(0, 1), color }, // 7
 
 			// Right (+X)
-			{ Vector3f(h,  h, -h), Vector3f(1, 0, 0), Vector2f(0, 0), Colorf(1, 1, 1, 1) }, // 8
-			{ Vector3f(h,  h,  h), Vector3f(1, 0, 0), Vector2f(1, 0), Colorf(1, 1, 1, 1) }, // 9
-			{ Vector3f(h, -h,  h), Vector3f(1, 0, 0), Vector2f(1, 1), Colorf(1, 1, 1, 1) }, // 10
-			{ Vector3f(h, -h, -h), Vector3f(1, 0, 0), Vector2f(0, 1), Colorf(1, 1, 1, 1) }, // 11
+			{ Vector3f(h,  h, -h), Vector3f(1, 0, 0), Vector2f(0, 0), color }, // 8
+			{ Vector3f(h,  h,  h), Vector3f(1, 0, 0), Vector2f(1, 0), color }, // 9
+			{ Vector3f(h, -h,  h), Vector3f(1, 0, 0), Vector2f(1, 1), color }, // 10
+			{ Vector3f(h, -h, -h), Vector3f(1, 0, 0), Vector2f(0, 1), color }, // 11
 
 			// Left (-X)
-			{ Vector3f(-h,  h,  h), Vector3f(-1, 0, 0), Vector2f(0, 0), Colorf(1, 1, 1, 1) }, // 12
-			{ Vector3f(-h,  h, -h), Vector3f(-1, 0, 0), Vector2f(1, 0), Colorf(1, 1, 1, 1) }, // 13
-			{ Vector3f(-h, -h, -h), Vector3f(-1, 0, 0), Vector2f(1, 1), Colorf(1, 1, 1, 1) }, // 14
-			{ Vector3f(-h, -h,  h), Vector3f(-1, 0, 0), Vector2f(0, 1), Colorf(1, 1, 1, 1) }, // 15
+			{ Vector3f(-h,  h,  h), Vector3f(-1, 0, 0), Vector2f(0, 0), color }, // 12
+			{ Vector3f(-h,  h, -h), Vector3f(-1, 0, 0), Vector2f(1, 0), color }, // 13
+			{ Vector3f(-h, -h, -h), Vector3f(-1, 0, 0), Vector2f(1, 1), color }, // 14
+			{ Vector3f(-h, -h,  h), Vector3f(-1, 0, 0), Vector2f(0, 1), color }, // 15
 
 			// Top (+Y)
-			{ Vector3f(-h,  h,  h), Vector3f(0, 1 ,0), Vector2f(0, 0), Colorf(1, 1, 1, 1) }, // 16
-			{ Vector3f(h,  h,  h), Vector3f(0, 1, 0), Vector2f(1, 0), Colorf(1, 1, 1, 1) }, // 17
-			{ Vector3f(h,  h, -h), Vector3f(0, 1, 0), Vector2f(1, 1), Colorf(1, 1, 1, 1) }, // 18
-			{ Vector3f(-h,  h, -h), Vector3f(0, 1, 0), Vector2f(0, 1), Colorf(1, 1, 1, 1) }, // 19
+			{ Vector3f(-h,  h,  h), Vector3f(0, 1 ,0), Vector2f(0, 0), color }, // 16
+			{ Vector3f(h,  h,  h), Vector3f(0, 1, 0), Vector2f(1, 0), color }, // 17
+			{ Vector3f(h,  h, -h), Vector3f(0, 1, 0), Vector2f(1, 1), color }, // 18
+			{ Vector3f(-h,  h, -h), Vector3f(0, 1, 0), Vector2f(0, 1), color }, // 19
 
 			// Bottom (-Y)
-			{ Vector3f(-h, -h, -h), Vector3f(0, -1, 0), Vector2f(0, 0), Colorf(1, 1, 1, 1) }, // 20
-			{ Vector3f(h, -h, -h), Vector3f(0, -1, 0), Vector2f(1, 0), Colorf(1, 1, 1, 1) }, // 21
-			{ Vector3f(h, -h,  h), Vector3f(0, -1, 0), Vector2f(1, 1), Colorf(1, 1, 1, 1) }, // 22
-			{ Vector3f(-h, -h,  h), Vector3f(0, -1, 0), Vector2f(0, 1), Colorf(1, 1, 1, 1) }, // 23
+			{ Vector3f(-h, -h, -h), Vector3f(0, -1, 0), Vector2f(0, 0), color }, // 20
+			{ Vector3f(h, -h, -h), Vector3f(0, -1, 0), Vector2f(1, 0), color }, // 21
+			{ Vector3f(h, -h,  h), Vector3f(0, -1, 0), Vector2f(1, 1), color }, // 22
+			{ Vector3f(-h, -h,  h), Vector3f(0, -1, 0), Vector2f(0, 1), color }, // 23
 		};
+
+		if (randomColoredSides)
+		{
+			// Every 4 vertices are one side
+			for (size_t i = 0; i < mesh->vertices.size(); i += 4)
+			{
+				const Colorf sideColor = Colorf::Random();
+
+				for (size_t j = 0; j < 4; j++)
+				{
+					mesh->vertices[i + j].color = sideColor;
+				}
+			}
+		}
 
 		mesh->indices =
 		{
