@@ -19,16 +19,23 @@ namespace Thalrin::Graphics::API::Vulkan
 		std::vector<VkFramebuffer> framebuffers;
 		uint32_t imageCount;
 
+		VkFormat depthFormat;
+		VkImage depthImage;
+		VkDeviceMemory depthMemory;
+		VkImageView depthImageView;
+
 	public:
 		Swapchain();
 		~Swapchain();
 
 		void CreateSwapchain(VkPhysicalDevice physicalDevice, VkDevice device, VkSurfaceKHR surface, uint32_t width, uint32_t height);
+		void CreateDepthBuffer(VkPhysicalDevice physicalDevice);
 		void CreateFramebuffers(VkRenderPass renderPass);
 
 		VkSwapchainKHR GetSwapchain() const { return swapchain; }
 		VkExtent2D GetExtent() const { return swapchainExtent; }
 		VkFormat GetSwapchainFormat() const { return swapchainFormat; }
+		VkFormat GetDepthFormat() const { return depthFormat; }
 		std::vector<VkFramebuffer>& GetFramebuffers() { return framebuffers; }
 
 		uint32_t GetImageCount() const { return imageCount; }

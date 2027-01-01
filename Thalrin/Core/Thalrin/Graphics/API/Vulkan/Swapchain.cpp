@@ -1,4 +1,5 @@
 #include "Swapchain.h"
+#include <Thalrin/Graphics/API/Vulkan/Memory.h>
 #include <Thalrin/Math/Mathf.h>
 #include <Thalrin/Debug.h>
 
@@ -11,7 +12,11 @@ namespace Thalrin::Graphics::API::Vulkan
 		swapchain(VK_NULL_HANDLE),
 		swapchainFormat(VK_FORMAT_UNDEFINED),
 		swapchainExtent{ 0, 0 },
-		imageCount(3) //Tripple buffering
+		imageCount(3), //Tripple buffering
+		depthFormat(VK_FORMAT_D32_SFLOAT),
+		depthImage(VK_NULL_HANDLE),
+		depthMemory(VK_NULL_HANDLE),
+		depthImageView(VK_NULL_HANDLE)
 	{}
 
 	Swapchain::~Swapchain()
@@ -124,18 +129,73 @@ namespace Thalrin::Graphics::API::Vulkan
 		}
 	}
 
+	void Swapchain::CreateDepthBuffer(VkPhysicalDevice physicalDevice)
+	{
+		VkImageCreateInfo imageInfo{};
+		imageInfo.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+		imageInfo.imageType = VK_IMAGE_TYPE_2D;
+		imageInfo.format = depthFormat;
+		imageInfo.extent = { swapchainExtent.width, swapchainExtent.height, 1 };
+		imageInfo.mipLevels = 1;
+		imageInfo.arrayLayers = 1;
+		imageInfo.samples = VK_SAMPLE_COUNT_1_BIT;
+		imageInfo.tiling = VK_IMAGE_TILING_OPTIMAL;
+		imageInfo.usage = VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
+		imageInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+		imageInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+
+		VkResult result = vkCreateImage(device, &imageInfo, nullptr, &depthImage);
+		if (result != VK_SUCCESS)
+		{
+			Debug::LogFatal("Failed to create depth image!");
+		}
+
+		VkMemoryRequirements memoryRequirements;
+		vkGetImageMemoryRequirements(device, depthImage, &memoryRequirements);
+
+		VkMemoryAllocateInfo memoryAllocateInfo{};
+		memoryAllocateInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+		memoryAllocateInfo.allocationSize = memoryRequirements.size;
+		memoryAllocateInfo.memoryTypeIndex = Memory::FindMemoryType(physicalDevice, memoryRequirements.memoryTypeBits,
+			VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+
+		result = vkAllocateMemory(device, &memoryAllocateInfo, nullptr, &depthMemory);
+		if (result != VK_SUCCESS)
+		{
+			Debug::LogFatal("Failed to allocate depth image memory!");
+		}
+
+		vkBindImageMemory(device, depthImage, depthMemory, 0);
+
+		VkImageViewCreateInfo viewInfo{};
+		viewInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
+		viewInfo.image = depthImage;
+		viewInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
+		viewInfo.format = depthFormat;
+		viewInfo.subresourceRange.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
+		viewInfo.subresourceRange.levelCount = 1;
+		viewInfo.subresourceRange.layerCount = 1;
+
+		result = vkCreateImageView(device, &viewInfo, nullptr, &depthImageView);
+		if (result != VK_SUCCESS)
+		{
+			Debug::LogFatal("Failed to create depth image view!");
+		}
+		Debug::LogInfo("Depth buffer created successfully");
+	}
+
 	void Swapchain::CreateFramebuffers(VkRenderPass renderPass)
 	{
 		framebuffers.resize(swapchainImageViews.size());
 
 		for (size_t i = 0; i < swapchainImageViews.size(); i++)
 		{
-			VkImageView attachments[] = { swapchainImageViews[i] };
+			VkImageView attachments[] = { swapchainImageViews[i], depthImageView };
 
 			VkFramebufferCreateInfo framebufferInfo{};
 			framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
 			framebufferInfo.renderPass = renderPass;
-			framebufferInfo.attachmentCount = 1;
+			framebufferInfo.attachmentCount = 2;
 			framebufferInfo.pAttachments = attachments;
 			framebufferInfo.width = swapchainExtent.width;
 			framebufferInfo.height = swapchainExtent.height;

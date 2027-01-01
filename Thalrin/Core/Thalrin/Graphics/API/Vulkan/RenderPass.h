@@ -14,7 +14,7 @@ namespace Thalrin::Graphics::API::Vulkan
 		RenderPass();
 		~RenderPass();
 
-		void Create(VkDevice device, VkFormat swapchainFormat);
+		void Create(VkDevice device, VkFormat swapchainFormat, VkFormat depthFormat);
 
 		VkRenderPass GetRenderPass() const { return renderPass; }
 	};
