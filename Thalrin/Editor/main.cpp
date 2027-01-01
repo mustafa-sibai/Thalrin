@@ -1,5 +1,6 @@
 #include <Thalrin/Engine.h>
 #include "Scenes/TestScene.h"
+#include "IO/GLTFImporter.h"
 //#include <iostream>
 //#include <string>
 //#include "Generated/sample.pb.h"
@@ -8,6 +9,10 @@ using namespace Thalrin;
 
 int main()
 {
+	Mesh* monkey = new Mesh();
+	GLTFImporter::ParseGLTFFileFormat(monkey);
+	Engine::GetInstance()->GetRenderer().SetMesh(monkey);
+
 	Engine::GetInstance()->GetSceneManager().AddScene(new TestScene());
 	Engine::GetInstance()->Run();
 	return 0;

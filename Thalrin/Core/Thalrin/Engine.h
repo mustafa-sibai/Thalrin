@@ -49,6 +49,7 @@ namespace Thalrin
 		void Run();
 
 		inline Window& GetWindow() { return window; }
+		inline Renderer& GetRenderer() { return renderer; }
 		inline SceneManager& GetSceneManager() { return sceneManager; }
 		inline Keyboard& GetKeyboard() { return keyboard; }
 		inline Mouse& GetMouse() { return mouse; }

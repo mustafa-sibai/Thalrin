@@ -18,7 +18,8 @@ namespace Thalrin::Graphics
 		renderFinishedSemaphores(),
 		inFlightFences(),
 		currentFrame(0),
-		angle(0)
+		angle(0),
+		mesh(nullptr)
 	{}
 
 	Renderer::~Renderer()
@@ -39,10 +40,15 @@ namespace Thalrin::Graphics
 		pipeline.Create(vulkanDevice.GetLogicalDevice(), renderPass.GetRenderPass(), swapchain.GetExtent(),
 			"Shaders/triangle-shader.vert.spv", "Shaders/triangle-shader.frag.spv");
 
-		Mesh* cube = MeshGenerator::GenerateCube(1.0f, Colorf(1.0f, 1.0f, 1.0f, 1.0f), true);
-		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), cube->vertices);
-		indexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), cube->indices);
-		delete cube;
+		if (mesh == nullptr)
+		{
+			mesh = MeshGenerator::GenerateCube(1.0f, Colorf(1.0f, 1.0f, 1.0f, 1.0f), true);
+		}
+
+		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), mesh->vertices);
+		indexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), mesh->indices);
+		delete mesh;
+		mesh = nullptr;
 	}
 
 	void Renderer::CreateCommandBuffers(uint32_t count)
@@ -137,15 +143,16 @@ namespace Thalrin::Graphics
 		vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline.GetPipeline());
 
 		angle += 90.0f * Engine::GetInstance()->GetTime().GetDeltaTime();
-		Matrix4 view = Matrix4::LookAt({ 0, 0, -2 }, { 0, 0, 0 }, { 0, 1, 0 });
+		Matrix4 view = Matrix4::LookAt({ 0, 0, -5 }, { 0, 0, 0 }, { 0, 1, 0 });
 		Matrix4 projection = Matrix4::Perspective(
 			45.0f,
 			(float)swapchain.GetExtent().width / (float)swapchain.GetExtent().height,
 			0.1f,
 			10.0f);
-		Matrix4 mvp = projection * view * Matrix4::Rotate(angle, { 0, 1, 0 });
+		Matrix4 model = Matrix4::Rotate(angle, { 0, 1, 0 });
+		Matrix4 pushConstants[] = { projection * view * model, model };
 
-		vkCmdPushConstants(cmd, pipeline.GetPipelineLayout(), VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(Matrix4), mvp.GetElements());
+		vkCmdPushConstants(cmd, pipeline.GetPipelineLayout(), VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(pushConstants), pushConstants);
 		//vkCmdDraw(cmd, 3, 1, 0, 0);
 
 		vertexBuffer.Bind(cmd);

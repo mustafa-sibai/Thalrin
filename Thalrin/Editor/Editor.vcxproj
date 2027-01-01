@@ -79,25 +79,25 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <OutDir>$(SolutionDir)Output\$(MSBuildProjectName)\$(Platform)\$(Configuration)\bin\</OutDir>
     <IntDir>$(SolutionDir)Output\$(MSBuildProjectName)\$(Platform)\$(Configuration)\Intermediate\</IntDir>
-    <IncludePath>$(ThalrinAppIncludePath);$(IncludePath)</IncludePath>
+    <IncludePath>$(ThalrinAppIncludePath);$(ThalrinDeps)tinygltf;$(IncludePath)</IncludePath>
     <LibraryPath>$(ThalrinAppLibraryPath);$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>$(SolutionDir)Output\$(MSBuildProjectName)\$(Platform)\$(Configuration)\bin\</OutDir>
     <IntDir>$(SolutionDir)Output\$(MSBuildProjectName)\$(Platform)\$(Configuration)\Intermediate\</IntDir>
-    <IncludePath>$(ThalrinAppIncludePath);$(IncludePath)</IncludePath>
+    <IncludePath>$(ThalrinAppIncludePath);$(ThalrinDeps)tinygltf;$(IncludePath)</IncludePath>
     <LibraryPath>$(ThalrinAppLibraryPath);$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)Output\$(MSBuildProjectName)\$(Platform)\$(Configuration)\bin\</OutDir>
     <IntDir>$(SolutionDir)Output\$(MSBuildProjectName)\$(Platform)\$(Configuration)\Intermediate\</IntDir>
-    <IncludePath>$(ThalrinAppIncludePath);$(IncludePath)</IncludePath>
+    <IncludePath>$(ThalrinAppIncludePath);$(ThalrinDeps)tinygltf;$(IncludePath)</IncludePath>
     <LibraryPath>$(ThalrinAppLibraryPath);$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)Output\$(MSBuildProjectName)\$(Platform)\$(Configuration)\bin\</OutDir>
     <IntDir>$(SolutionDir)Output\$(MSBuildProjectName)\$(Platform)\$(Configuration)\Intermediate\</IntDir>
-    <IncludePath>$(ThalrinAppIncludePath);$(IncludePath)</IncludePath>
+    <IncludePath>$(ThalrinAppIncludePath);$(ThalrinDeps)tinygltf;$(IncludePath)</IncludePath>
     <LibraryPath>$(ThalrinAppLibraryPath);$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -233,10 +233,12 @@ xcopy "$(ProjectDir)Assets" "$(TargetDir)Assets\" /E /I /Y /D</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="IO\GLTFImporter.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Scenes\TestScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="IO\GLTFImporter.h" />
     <ClInclude Include="Scenes\TestScene.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -8,6 +8,7 @@
 #include <Thalrin/Graphics/API/Vulkan/Pipeline.h>
 #include <Thalrin/Graphics/API/Vulkan/VertexBuffer.h>
 #include <Thalrin/Graphics/API/Vulkan/IndexBuffer.h>
+#include <Thalrin/Graphics/Mesh.h>
 #include <Thalrin/API.h>
 
 namespace Thalrin::Graphics
@@ -36,12 +37,16 @@ namespace Thalrin::Graphics
 
 		float angle;
 
+		Mesh* mesh;
+
 	public:
 		Renderer();
 		~Renderer();
 
 		void CreateCommandBuffers(uint32_t count);
 		void CreateSyncObjects(uint32_t frameCount);
+
+		inline void SetMesh(Mesh* mesh) { this->mesh = mesh; }
 
 		void Initialize();
 		void Render();

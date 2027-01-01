@@ -62,7 +62,7 @@ namespace Thalrin::Graphics::API::Vulkan
 		bindingDescription.stride = sizeof(PNTCVertex);
 		bindingDescription.inputRate = VK_VERTEX_INPUT_RATE_VERTEX;
 
-		VkVertexInputAttributeDescription attributeDescriptions[2]{};
+		VkVertexInputAttributeDescription attributeDescriptions[3]{};
 
 		attributeDescriptions[0].binding = 0;
 		attributeDescriptions[0].location = 0;
@@ -74,11 +74,16 @@ namespace Thalrin::Graphics::API::Vulkan
 		attributeDescriptions[1].format = VK_FORMAT_R32G32B32A32_SFLOAT;
 		attributeDescriptions[1].offset = offsetof(PNTCVertex, color);
 
+		attributeDescriptions[2].binding = 0;
+		attributeDescriptions[2].location = 2;
+		attributeDescriptions[2].format = VK_FORMAT_R32G32B32_SFLOAT;
+		attributeDescriptions[2].offset = offsetof(PNTCVertex, normal);
+
 		VkPipelineVertexInputStateCreateInfo vertexInput{};
 		vertexInput.sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO;
 		vertexInput.vertexBindingDescriptionCount = 1;
 		vertexInput.pVertexBindingDescriptions = &bindingDescription;
-		vertexInput.vertexAttributeDescriptionCount = 2;
+		vertexInput.vertexAttributeDescriptionCount = 3;
 		vertexInput.pVertexAttributeDescriptions = attributeDescriptions;
 
 		// --- Input assembly ---
@@ -140,7 +145,7 @@ namespace Thalrin::Graphics::API::Vulkan
 		VkPushConstantRange pushConstantRange{};
 		pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
 		pushConstantRange.offset = 0;
-		pushConstantRange.size = sizeof(Matrix4);
+		pushConstantRange.size = sizeof(Matrix4) * 2;
 
 		// --- Pipeline layout (no uniforms) ---
 		VkPipelineLayoutCreateInfo layoutInfo{};
