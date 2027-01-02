@@ -21,16 +21,16 @@ namespace Thalrin::Graphics::API::Vulkan
 		}
 	}
 
-	void VertexBuffer::Create(VkPhysicalDevice physicalDevice, VkDevice device, const std::vector<PNTCVertex>& vertices)
+	void VertexBuffer::Create(VkPhysicalDevice physicalDevice, VkDevice device, const void* data, uint32_t stride, uint32_t count)
 	{
 		this->device = device;
-		vertexCount = static_cast<uint32_t>(vertices.size());
+		vertexCount = count;
 
 		VkBufferCreateInfo vertexBufferCreateInfo{};
 		vertexBufferCreateInfo.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
 		vertexBufferCreateInfo.usage = VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
 		vertexBufferCreateInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
-		vertexBufferCreateInfo.size = sizeof(PNTCVertex) * vertices.size();
+		vertexBufferCreateInfo.size = stride * count;
 
 		VkResult result = vkCreateBuffer(device, &vertexBufferCreateInfo, nullptr, &buffer);
 		if (result != VK_SUCCESS)
@@ -63,7 +63,7 @@ namespace Thalrin::Graphics::API::Vulkan
 			Debug::LogFatal("Failed to map Vulkan vertex buffer memory!");
 		}
 
-		memcpy(mappedMemory, vertices.data(), vertexBufferCreateInfo.size);
+		memcpy(mappedMemory, data, vertexBufferCreateInfo.size);
 
 		vkUnmapMemory(device, memory);
 	}

@@ -26,7 +26,8 @@ namespace Thalrin::Graphics::API::Vulkan
 	}
 
 	void Pipeline::Create(VkDevice device, VkRenderPass renderPass, VkExtent2D extent,
-		const std::string& vertexShaderPath, const std::string& fragmentShaderPath)
+		const std::string& vertexShaderPath, const std::string& fragmentShaderPath,
+		const VertexLayout& vertexLayout, VkPrimitiveTopology primitiveTopology)
 	{
 		this->device = device;
 
@@ -59,37 +60,20 @@ namespace Thalrin::Graphics::API::Vulkan
 		// --- Vertex input ---
 		VkVertexInputBindingDescription bindingDescription{};
 		bindingDescription.binding = 0;
-		bindingDescription.stride = sizeof(PNTCVertex);
+		bindingDescription.stride = vertexLayout.GetStride();
 		bindingDescription.inputRate = VK_VERTEX_INPUT_RATE_VERTEX;
-
-		VkVertexInputAttributeDescription attributeDescriptions[3]{};
-
-		attributeDescriptions[0].binding = 0;
-		attributeDescriptions[0].location = 0;
-		attributeDescriptions[0].format = VK_FORMAT_R32G32B32_SFLOAT;
-		attributeDescriptions[0].offset = offsetof(PNTCVertex, position);
-
-		attributeDescriptions[1].binding = 0;
-		attributeDescriptions[1].location = 1;
-		attributeDescriptions[1].format = VK_FORMAT_R32G32B32A32_SFLOAT;
-		attributeDescriptions[1].offset = offsetof(PNTCVertex, color);
-
-		attributeDescriptions[2].binding = 0;
-		attributeDescriptions[2].location = 2;
-		attributeDescriptions[2].format = VK_FORMAT_R32G32B32_SFLOAT;
-		attributeDescriptions[2].offset = offsetof(PNTCVertex, normal);
 
 		VkPipelineVertexInputStateCreateInfo vertexInput{};
 		vertexInput.sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO;
 		vertexInput.vertexBindingDescriptionCount = 1;
 		vertexInput.pVertexBindingDescriptions = &bindingDescription;
-		vertexInput.vertexAttributeDescriptionCount = 3;
-		vertexInput.pVertexAttributeDescriptions = attributeDescriptions;
+		vertexInput.vertexAttributeDescriptionCount = vertexLayout.GetAttributes().size();
+		vertexInput.pVertexAttributeDescriptions = vertexLayout.GetAttributes().data();
 
 		// --- Input assembly ---
 		VkPipelineInputAssemblyStateCreateInfo inputAssembly{};
 		inputAssembly.sType = VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
-		inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
+		inputAssembly.topology = primitiveTopology;
 		inputAssembly.primitiveRestartEnable = VK_FALSE;
 
 		// --- Viewport and scissor ---

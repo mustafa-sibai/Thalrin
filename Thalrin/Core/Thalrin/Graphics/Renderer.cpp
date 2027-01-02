@@ -28,26 +28,35 @@ namespace Thalrin::Graphics
 	void Renderer::Initialize()
 	{
 		vulkanDevice.CreateInstance();
-		vulkanSurface.Create(vulkanDevice.GetInstance(), Engine::GetInstance()->GetWindow().GetInstance(), Engine::GetInstance()->GetWindow().GetHWND());
+		vulkanSurface.Create(vulkanDevice.GetInstance(), Engine::GetInstance()->GetWindow().GetInstance(),
+			Engine::GetInstance()->GetWindow().GetHWND());
 		vulkanDevice.CreatePhysicalDevice(vulkanSurface.GetSurface());
 		vulkanDevice.CreateLogicalDevice();
-		swapchain.CreateSwapchain(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), vulkanSurface.GetSurface(), Engine::GetInstance()->GetWindow().GetWidth(), Engine::GetInstance()->GetWindow().GetHeight());
+		swapchain.CreateSwapchain(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
+			vulkanSurface.GetSurface(), Engine::GetInstance()->GetWindow().GetWidth(), Engine::GetInstance()->GetWindow().GetHeight());
 		renderPass.Create(vulkanDevice.GetLogicalDevice(), swapchain.GetSwapchainFormat(), swapchain.GetDepthFormat());
 		swapchain.CreateDepthBuffer(vulkanDevice.GetPhysicalDevice());
 		swapchain.CreateFramebuffers(renderPass.GetRenderPass());
 		vulkanDevice.CreateCommandPool();
 		CreateCommandBuffers(swapchain.GetImageCount());
 		CreateSyncObjects(swapchain.GetImageCount());
+
+		VertexLayout vertexLayout = VertexLayout::Create(VertexLayout::VertexType::PNTC);
+
 		pipeline.Create(vulkanDevice.GetLogicalDevice(), renderPass.GetRenderPass(), swapchain.GetExtent(),
-			"Shaders/triangle-shader.vert.spv", "Shaders/triangle-shader.frag.spv");
+			"Shaders/triangle-shader.vert.spv", "Shaders/triangle-shader.frag.spv",
+			vertexLayout, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
 
 		if (mesh == nullptr)
 		{
 			mesh = MeshGenerator::GenerateCube(1.0f, Colorf(1.0f, 1.0f, 1.0f, 1.0f), true);
 		}
 
-		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), mesh->vertices);
+		vertexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(),
+			mesh->vertices.data(), sizeof(PNTCVertex), mesh->vertices.size());
+
 		indexBuffer.Create(vulkanDevice.GetPhysicalDevice(), vulkanDevice.GetLogicalDevice(), mesh->indices);
+
 		delete mesh;
 		mesh = nullptr;
 	}

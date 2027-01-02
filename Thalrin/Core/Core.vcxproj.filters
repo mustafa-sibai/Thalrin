@@ -180,6 +180,9 @@
     <ClInclude Include="Thalrin\Math\Random.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Thalrin\Graphics\API\Vulkan\VertexLayout.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Thalrin\Math\Mathf.cpp">
@@ -317,6 +320,9 @@
     <ClCompile Include="Thalrin\Math\Random.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Thalrin\Graphics\API\Vulkan\VertexLayout.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="Thalrin\Math\Mathf.inl">
@@ -350,5 +356,7 @@
   <ItemGroup>
     <CustomBuild Include="Thalrin\Shaders\triangle-shader.frag" />
     <CustomBuild Include="Thalrin\Shaders\triangle-shader.vert" />
+    <CustomBuild Include="Thalrin\Shaders\line-shader.frag" />
+    <CustomBuild Include="Thalrin\Shaders\line-shader.vert" />
   </ItemGroup>
 </Project>
